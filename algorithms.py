@@ -1,3 +1,4 @@
+import heapq
 import time
 from collections import deque
 def get_neighbors(grid, cell):
@@ -40,4 +41,35 @@ def bfs(grid, start, goal):
                 visited.add(neighbor)
                 came_from[neighbor] = cell
                 queue.append(neighbor)
-    return make_result(order, [], start_time)             
+    return make_result(order, [], start_time)     
+def cell_cost(grid,cell):
+    r,c=cell
+    if grid[r][c]==2:
+        return 5
+    return 1
+def path_cost(grid,path):
+    total=0
+    for cell in path[1:]:
+        total+=cell_cost(grid,cell)
+    return total
+def dijkstra(grid,start,goal):
+    start_time=time.perf_counter()
+    dist={start:0}
+    came_from={start:None}
+    heap=[(0,start)]
+    order=[]
+    while heap:
+        cost,cell=heapq.heappop(heap)
+        if cost>dist[cell]:
+            continue
+        order.append(cell)
+        if cell==goal:
+            path=build_path(came_from,goal)
+            return make_result(order,path,start_time)
+        for neighbor in get_neighbors(grid,cell):
+            new_cost=cost+cell_cost(grid,neighbor)
+            if neighbor not in dist or new_cost<dist[neighbor]:
+                dist[neighbor]=new_cost
+                came_from[neighbor]=cell
+                heapq.heappush(heap,(new_cost,neighbor))
+    return make_result(order,[],start_time)     
