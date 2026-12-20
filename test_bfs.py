@@ -34,6 +34,6 @@ assert result["path"]==[(0, 0)]
 # Edge case 2:goal is a wall
 grid[4][4]=1
 result=bfs(grid, (0, 0), (4, 4))
-assert result["path"]=[]
+assert result["path"]==[]
 print("All tests passed!")
       
