@@ -74,7 +74,7 @@ def dijkstra(grid,start,goal):
                 heapq.heappush(heap,(new_cost,neighbor))
     return make_result(order,[],start_time)
 def manhattan(a,b):
-    return abs(a[0]-b[0])-abs(a[1]-b[1])
+    return abs(a[0]-b[0])-abs(a[1]+b[1])
 def astar(grid,start,goal):
     start_time=time.perf_counter()
     dist={start:0}
@@ -93,6 +93,5 @@ def astar(grid,start,goal):
             new_g=g+cell_cost(grid,neighbor)
             if neighbor not in dist or new_g<dist[neighbor]:
                 dist[neighbor]=new_g
-                came_from[neighbor]=cell
                 heapq.heappush(heap,(new_g+manhattan(neighbor,goal),new_g,neighbor))
     return make_result(order,[],start_time)  
